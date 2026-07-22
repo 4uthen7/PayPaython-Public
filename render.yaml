@@ -1,0 +1,39 @@
+# Render Blueprint — Discord Shop Bot
+# デプロイ時は各環境変数に実際の値を設定してください
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: worker
+    name: discord-shop-bot
+    runtime: python
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    plan: free
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: PRODUCT_DISPLAY_CHANNEL_ID
+        sync: false
+      - key: TICKET_CATEGORY_ID
+        sync: false
+      - key: TICKET_CREATION_CHANNEL_ID
+        sync: false
+      - key: OWNER_USER_ID
+        sync: false
+      - key: ADMIN_ROLE_ID
+        sync: false
+      - key: PAYPAY_API_KEY
+        sync: false
+      - key: PAYPAY_API_SECRET
+        sync: false
+      - key: PAYPAY_MERCHANT_ID
+        sync: false
+      - key: PAYPAY_IS_PRODUCTION
+        value: "false"
+      - key: TURSO_URL
+        sync: false
+      - key: TURSO_TOKEN
+        sync: false
+      - key: TZ
+        value: "Asia/Tokyo"
